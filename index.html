@@ -56,7 +56,8 @@
 .slot { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
 .slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #life .slot { aspect-ratio: 3 / 4; }
-@media (min-width: 1024px) { #life .slot { aspect-ratio: auto; height: min(560px, var(--ly-fit)); } }
+@media (min-width: 1024px) { #life { --h: 2; } }
+@media (min-width: 1280px) { #life .slot { aspect-ratio: 5 / 8; } }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: var(--s-2); }
 .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -68,6 +69,7 @@
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   #apps { --h: 2; }
+  #life .slot { aspect-ratio: 2 / 3; }
   #apps .app { grid-column: auto / span 6; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -86,8 +88,8 @@
   #apps .app .fig { aspect-ratio: 5 / 2; }
   #apps .app .btn-row { display: none; }
   #judo .slot { grid-column: 1 / -1; }
-  #life .slot { grid-column: span 6; }
-  #life .slot:first-of-type { grid-column: 1 / -1; }
+  #life .slot { grid-column: span 6; aspect-ratio: 1 / 2; }
+  #life .slot:first-of-type { grid-column: 1 / -1; aspect-ratio: 3 / 5; }
 }
 </style>
 <script type="application/ld+json">
@@ -164,15 +166,17 @@
     </div></div>
   </section>
 
-  <section class="section" id="life" aria-labelledby="life-h">
+  <section class="section" id="life" style="--hm: 2" aria-labelledby="life-h">
     <div class="wrap grid grid--top">
-      <div class="span-3 section-head">
+      <div class="span-4 section-head">
         <h2 id="life-h">Life in Japan</h2>
-        <p>Born in Norway and raised in Sarajevo, I now live in Nagoya. When I'm not on the thesis, I travel around Japan, usually towards deer parks and tea houses.</p>
+        <p>Born in Norway and raised in Sarajevo, I now live in Nagoya. When I'm not on the thesis, I travel around Japan: deer parks, tea houses, temples and the odd mountain climbed for the sunrise.</p>
       </div>
-      <figure class="slot span-3 start-4"><img src="img/life-deer.jpg" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-3 start-7"><img src="img/life-matcha.jpg" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-3 start-10"><img src="img/life-kyoto.jpg" alt="Adin taking a selfie with an antlered deer on a lawn" width="695" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-deer.jpg" srcset="img/life-deer-360.jpg 360w, img/life-deer.jpg 651w" sizes="(max-width: 1023px) 100vw, 420px" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-matcha.jpg" srcset="img/life-matcha-360.jpg 360w, img/life-matcha.jpg 651w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-kimono.jpg" srcset="img/life-kimono-360.jpg 360w, img/life-kimono.jpg 507w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a beige haori over a navy kimono in front of a red temple building" width="507" height="642" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-sunrise.jpg" srcset="img/life-sunrise-360.jpg 360w, img/life-sunrise.jpg 586w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin with a headlamp and a wooden walking stick on a volcanic trail at sunrise" width="586" height="702" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-kyoto.jpg" srcset="img/life-kyoto-360.jpg 360w, img/life-kyoto.jpg 695w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin taking a selfie with an antlered deer on a lawn" width="695" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
     </div>
   </section>
 
