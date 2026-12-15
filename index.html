@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
+<html lang="en" data-type="service" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Adin Mujkanovic: economist and data analyst for teams in Denmark</title>
-<meta name="description" content="Master's researcher at Nagoya University with Deloitte audit experience and a thesis on regional income convergence in 71 post-Yugoslav regions. Norwegian citizen, available from April 2027.">
+<title>Adin Mujkanovic: economist and data analyst</title>
+<meta name="description" content="Economist and data analyst with Deloitte audit experience, finishing a master's at Nagoya University in March 2027. Norwegian citizen, available in Denmark from April 2027.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Adin Mujkanovic: economist and data analyst">
 <meta property="og:description" content="Regional economics research, audit analytics at Deloitte, EU/EEA work rights. Available from April 2027.">
 <meta property="og:image" content="https://mujkanovicadin.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#e8e8e3">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://mujkanovicadin.github.io/">
 <meta property="og:url" content="https://mujkanovicadin.github.io/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -26,39 +26,62 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #e8e8e3; --p-surface: #dcdcd6; --p-ink: #181715; --p-muted: #5c5b56;
-  --p-accent: #bfb21a; --p-accent-ink: #181715; --p-action: #181715; --p-action-ink: #e8e8e3;
-  --p-inv-bg: #181715; --p-inv-surface: #242321; --p-inv-ink: #e8e8e3; --p-inv-muted: #91908d;
-  --p-inv-accent: #bfb21a; --p-inv-accent-ink: #181715; --p-inv-action: #bfb21a; --p-inv-action-ink: #181715;
+  --p-bg: #ffffff; --p-surface: #f2f4f7; --p-ink: #0b1d30; --p-muted: #4a5568;
+  --p-accent: #2350e6; --p-accent-ink: #ffffff; --p-action: #2350e6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b1d30; --p-inv-surface: #16293f; --p-inv-ink: #ffffff; --p-inv-muted: #a9b7ca;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #0b1d30; --p-inv-action: #ffffff; --p-inv-action-ink: #0b1d30;
   --font-display: "Albert Sans", system-ui, sans-serif;
   --font-text: "Albert Sans", system-ui, sans-serif;
-  --display-weight: 400;
+  --display-weight: 300;
   --display-tracking: -0.025em;
   --display-tracking-xl: -0.035em;
 }
+@media (min-width: 1024px) { .hero h1 { font-size: min(var(--t-h1, 72px), 4.4vw, 64px); } }
 .rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-body); line-height: 1.5; margin-top: var(--s-1); }
 /* figures from the thesis sit on their own white paper, whole, never cropped */
 .fig { margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; padding: var(--s-5); }
 .fig > img { display: block; width: 100%; height: 100%; object-fit: contain !important; }
-/* picture-develops: the map, on the split's right column, as tall as the text beside it */
 .fig.develop { padding: 0; }
-@media (min-width: 1024px) { .fig { height: min(600px, var(--ly-fit)); } }
+@media (min-width: 1024px) { #thesis .fig, #methods .fig { height: min(600px, var(--ly-fit)); } }
 .tools { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-5); }
 .tools li { display: flex; align-items: center; gap: var(--s-2); }
 .tools img { width: 24px; height: 24px; }
+/* developed apps: three equal cards, screenshot first */
+.app { display: flex; flex-direction: column; gap: var(--s-4); }
+.app__text { display: flex; flex-direction: column; gap: var(--s-3); }
+.app .fig { aspect-ratio: 3 / 2; padding: 0; background: var(--bg); }
+.app .fig > img { object-fit: cover !important; object-position: top left; }
+.app .btn-row { margin-top: auto; padding-top: var(--s-2); }
+@media (min-width: 1024px) { #apps .app { align-self: stretch; } .app__text { flex: 1 1 auto; } }
 .slot { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
 .slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
+.facts li { display: flex; align-items: center; gap: var(--s-2); }
+.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 @media (max-width: 1023px) {
-  .develop, .fig { height: auto; aspect-ratio: 5 / 2; margin-top: var(--s-6); }
+  #thesis .fig, #methods .fig { height: auto; aspect-ratio: 5 / 2; margin-top: var(--s-6); }
   #judo .slot { grid-column: auto / span 6; margin-top: var(--s-6); }
+  .app { margin-top: var(--s-6); }
   .cut-tp { display: none; }
 }
-@media (min-width: 640px) and (max-width: 1023px) { .cut-t { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #apps { --h: 2; }
+  #apps .app { grid-column: auto / span 6; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .cut-t { display: none; }
+  #apps .app { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+  #apps .app .fig { grid-column: 1 / span 5; }
+  #apps .app__text { grid-column: 6 / span 7; }
+}
 @media (max-width: 639px) {
-  .develop, .fig { aspect-ratio: 2 / 1; margin-top: var(--s-5); }
+  #thesis .fig, #methods .fig { aspect-ratio: 2 / 1; margin-top: var(--s-5); }
   .cut-p { display: none; }
   #methods .rows small { display: none; }
-  #app .fig { aspect-ratio: 4 / 3; padding: var(--s-2); }
+  #apps .app { margin-top: var(--s-4); gap: var(--s-3); }
+  #apps .app .fig { aspect-ratio: 5 / 2; }
+  #apps .app .btn-row { display: none; }
+  #judo .slot { grid-column: 1 / -1; }
 }
 </style>
 <script type="application/ld+json">
@@ -87,20 +110,22 @@
 </head>
 <body>
 <!-- kind: service (a person who is hired)
-     deal: hero split, nav nav-centre, close close-type (close-photo re-dealt: no second photograph of Adin yet),
-     footer footer-columns, rhythm surface-pairs, buttons tonal, mark wordmark, grounds none
-     palette paper-grey-brass (newsprint ground and brass accent, the look of a printed paper), type albert
+     deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs,
+     buttons solid, radius sharp (McKinsey reference via awesome-design-md), mark wordmark, grounds none
+     palette: client brand through start.mjs brand, navy ink #13233a and blue accent #1f5fbf on a warm
+     paper ground (the finance and consulting register Danish employers read as serious; ui-ux-pro-max
+     "monochrome + blue accent" for a professional portfolio), type albert
+     order: who Adin is, work history, the thesis as its own navy band, developed apps, judo
      moments: picture-develops on the thesis map (#thesis) -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
     <a class="nav__logo" href="#top">Adin Mujkanovic</a>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#thesis">Thesis</a></div>
-      <div class="nav__item"><a class="nav__link" href="#methods">Methods</a></div>
-      <div class="nav__item"><a class="nav__link" href="#app">App</a></div>
       <div class="nav__item"><a class="nav__link" href="#work">Experience</a></div>
-      <div class="nav__item"><a class="nav__link" href="#judo">Judo</a></div>
+      <div class="nav__item"><a class="nav__link" href="#thesis">Thesis</a></div>
+      <div class="nav__item"><a class="nav__link" href="#apps">Apps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#judo">Hobbies</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="mailto:mujkanovic.adin00@gmail.com">Email Adin</a>
@@ -113,87 +138,30 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Available from 1 April 2027, EU/EEA work rights</p>
-        <h1 id="hero-h">Economist and data analyst for Danish teams</h1>
-        <p class="hero__lead">Master of International Development at Nagoya University, March 2027, after 20+ client audits at Deloitte. Norwegian citizen: no visa needed.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#thesis">Read the thesis findings</a></div>
+        <h1 id="hero-h">I'm Adin, an economist and data analyst</h1>
+        <p class="hero__lead">I audited 20+ clients at Deloitte, automated reporting at an accounting firm and now do market research in Japan. In March 2027 I finish a master's in development economics at Nagoya University.</p>
+        <ul class="facts cut-p" aria-label="Key facts">
+          <li>Norwegian citizen, EU/EEA work rights</li>
+          <li>Available from 1 April 2027</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--primary" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#work">See my work history</a></div>
       </div>
       <div class="hero__media span-6 start-7">
         <img src="img/adin-ljubljana.jpg" srcset="img/adin-ljubljana-700.jpg 700w, img/adin-ljubljana.jpg 1035w" sizes="(max-width: 1023px) 100vw, 628px" width="1035" height="1200" alt="Adin Mujkanovic in a dark coat and grey scarf in the courtyard of Ljubljana Castle" style="--ly-pos: 50% 30%" fetchpriority="high" data-source="client" data-subject="Adin">
         <div class="ly-float">
-          <div class="ly-float__row"><span class="ly-live">Thesis</span><span>2000 to 2022</span></div>
-          <div class="ly-float__title">71 regions in 7 post-Yugoslav countries</div>
+          <div class="ly-float__row"><span>Based in</span><span>Nagoya, Japan</span></div>
+          <div class="ly-float__title">Moving to Denmark in 2027</div>
         </div>
       </div>
     </div></div>
-  </section>
-
-  <section class="section" id="thesis" aria-labelledby="thesis-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="thesis-h">Thesis on income gaps in the former Yugoslavia</h2>
-          <p class="cut-p">In 2022 the Ljubljana region was almost six times richer per person than Polog, the poorest region in North Macedonia. I tested whether such gaps are closing.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">The gaps close slowly<small>Income dispersion fell 20%, but at 1.6% a year half the gap takes about 44 years to close.</small></span></li>
-          <li><span class="rows__name">Regions form three clubs<small>48, 20 and 3 regions, each converging to its own path. The top club spans all seven countries.</small></span></li>
-          <li><span class="rows__name">Services matter most<small>A region's share of knowledge-intensive services best separates the two larger clubs.</small></span></li>
-        </ul>
-      </div>
-      <figure class="fig develop span-6 start-7" data-moment="picture-develops"><img src="img/club_map_framed.jpg" srcset="img/club_map_framed-700.jpg 700w, img/club_map_framed.jpg 1256w" sizes="(max-width: 1023px) 100vw, 628px" alt="Map of the 71 post-Yugoslav regions coloured by convergence club: 48 in club 1, 20 in club 2 and 3 in club 3 in southern Serbia and North Macedonia" width="1256" height="1200" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="methods" aria-labelledby="methods-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="methods-h">Methods and data</h2>
-          <p class="cut-tp">Supervised by Carlos Mendez at the Graduate School of International Development. Submission in March 2027.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">Harmonised NUTS3 panel<small>ARDECO for 67 regions, World Bank and IMF accounts for Kosovo and Bosnia, at 2015 purchasing power.</small></span></li>
-          <li><span class="rows__name">Phillips and Sul club test<small>The log t test and clustering algorithm, after sigma and beta convergence tests.</small></span></li>
-          <li><span class="rows__name">Ordered and binary logits<small>Club membership on sectors, human capital, urbanisation and infrastructure, with spatial lags.</small></span></li>
-          <li class="cut-tp"><span class="rows__name">Price basis check<small>At market exchange rates four clubs appear, split along national price levels.</small></span></li>
-        </ul>
-        <ul class="tools cut-tp" aria-label="Tools used">
-          <li><img src="assets/icons/stata.svg" alt="" width="24" height="24" loading="lazy" data-icon="file:file-type-stata">Stata</li>
-          <li><img src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy" data-icon="python">Python</li>
-          <li><img src="assets/icons/latex.svg" alt="" width="24" height="24" loading="lazy" data-icon="si:latex">LaTeX</li>
-        </ul>
-      </div>
-      <figure class="fig span-6 start-7"><img src="img/club_averages_ppp_v3.jpg" srcset="img/club_averages_ppp_v3-700.jpg 700w, img/club_averages_ppp_v3.jpg 1152w" sizes="(max-width: 1023px) 100vw, 628px" alt="Line chart of the average relative income path of each club from 2000 to 2022: club 1 above 1, club 2 near 0.97, club 3 near 0.92" width="1152" height="799" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="section ground-surface" id="app" aria-labelledby="app-h">
-    <div class="wrap grid grid--top">
-      <div class="span-6">
-        <div class="section-head">
-          <h2 id="app-h">Interactive app for the thesis data</h2>
-          <p class="cut-p">A Streamlit app on the thesis data that runs in your browser. Pick a country or a region and see its income path and its club.</p>
-        </div>
-        <ul class="rows">
-          <li><span class="rows__name">Clubs and their paths<small>The three clubs at purchasing power parity, or the four at market exchange rates.</small></span></li>
-          <li><span class="rows__name">Region profiles and tests<small>Any region's income and rank, and the sigma and beta tests on any set of countries.</small></span></li>
-        </ul>
-        <ul class="tools cut-p" aria-label="Built with">
-          <li><img src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy" data-icon="python">Python</li>
-          <li><img src="assets/icons/streamlit.svg" alt="" width="24" height="24" loading="lazy" data-icon="streamlit">Streamlit</li>
-        </ul>
-        <div class="btn-row"><a class="btn btn--secondary" href="https://mujkanovicadin.github.io/convergence-explorer/">Open the app</a> <a class="link" href="https://github.com/mujkanovicadin/convergence-explorer">See the code on GitHub</a></div>
-      </div>
-      <figure class="fig span-6 start-7"><img src="img/app-clubs.jpg" srcset="img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 1023px) 100vw, 628px" alt="The convergence explorer app showing the club map and the relative transition paths of the three clubs" width="1256" height="936" loading="lazy"></figure>
-    </div>
   </section>
 
   <section class="section" id="work" style="--hm: 2" aria-labelledby="work-h">
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="work-h">Work experience</h2>
+          <h2 id="work-h">Work history</h2>
+          <p class="cut-tp">Born in Norway, raised in Sarajevo, now in Nagoya. Audit and finance first, research and teaching since.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Audit analyst, Deloitte<small>Sarajevo, 2023 to 2024. Analysed transaction sets of 50,000+ records across 20+ client engagements.</small></span><span class="rows__value">Full-time</span></li>
@@ -220,27 +188,103 @@
     </div>
   </section>
 
-  <section class="section" id="judo" aria-labelledby="judo-h">
+  <section class="section ground-inverse" id="thesis" aria-labelledby="thesis-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="thesis-h">Master's thesis on income gaps in the former Yugoslavia</h2>
+          <p class="cut-p">In 2022 the Ljubljana region was almost six times richer per person than Polog, the poorest region in North Macedonia. I tested whether such gaps are closing across 71 regions from 2000 to 2022.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">The gaps close slowly<small>Income dispersion fell 20%, but at 1.6% a year half the gap takes about 44 years to close.</small></span></li>
+          <li><span class="rows__name">Regions form three clubs<small>48, 20 and 3 regions, each converging to its own path. The top club spans all seven countries.</small></span></li>
+          <li><span class="rows__name">Services matter most<small>A region's share of knowledge-intensive services best separates the two larger clubs.</small></span></li>
+        </ul>
+      </div>
+      <figure class="fig develop span-6 start-7" data-moment="picture-develops"><img src="img/club_map_framed.jpg" srcset="img/club_map_framed-700.jpg 700w, img/club_map_framed.jpg 1256w" sizes="(max-width: 1023px) 100vw, 628px" alt="Map of the 71 post-Yugoslav regions coloured by convergence club: 48 in club 1, 20 in club 2 and 3 in club 3 in southern Serbia and North Macedonia" width="1256" height="1200" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="methods" aria-labelledby="methods-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="methods-h">Thesis methods and data</h2>
+          <p class="cut-tp">Supervised by Carlos Mendez at the Graduate School of International Development. Submission in March 2027.</p>
+        </div>
+        <ul class="rows">
+          <li><span class="rows__name">Harmonised NUTS3 panel<small>ARDECO for 67 regions, World Bank and IMF accounts for Kosovo and Bosnia, at 2015 purchasing power.</small></span></li>
+          <li><span class="rows__name">Phillips and Sul club test<small>The log t test and clustering algorithm, after sigma and beta convergence tests.</small></span></li>
+          <li><span class="rows__name">Ordered and binary logits<small>Club membership on sectors, human capital, urbanisation and infrastructure, with spatial lags.</small></span></li>
+          <li class="cut-tp"><span class="rows__name">Price basis check<small>At market exchange rates four clubs appear, split along national price levels.</small></span></li>
+        </ul>
+      </div>
+      <figure class="fig span-6 start-7"><img src="img/club_averages_ppp_v3.jpg" srcset="img/club_averages_ppp_v3-700.jpg 700w, img/club_averages_ppp_v3.jpg 1152w" sizes="(max-width: 1023px) 100vw, 628px" alt="Line chart of the average relative income path of each club from 2000 to 2022: club 1 above 1, club 2 near 0.97, club 3 near 0.92" width="1152" height="799" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="apps" style="--hm: 2" aria-labelledby="apps-h">
+    <div class="wrap grid grid--top">
+      <div class="span-12 section-head">
+        <h2 id="apps-h">Developed apps</h2>
+        <p class="cut-tp">Four apps I built: one from the thesis, one with colleagues from my lab, and two side projects.</p>
+      </div>
+      <article class="app span-3">
+        <a class="fig" href="https://mujkanovicadin.github.io/convergence-explorer/" aria-label="Open the Convergence explorer"><img src="img/app-clubs.jpg" srcset="img/app-clubs-320.jpg 320w, img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Convergence explorer showing the club map and the income paths of the three clubs" width="1256" height="784" loading="lazy"></a>
+        <div class="app__text">
+          <h3>Convergence explorer app</h3>
+          <p>The thesis data in a Python and Streamlit app that runs in your browser. Pick a region and see its income path and its club.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="https://mujkanovicadin.github.io/convergence-explorer/">Open the explorer</a> <a class="link cut-tp" href="https://github.com/mujkanovicadin/convergence-explorer">See the code</a></div>
+        </div>
+      </article>
+      <article class="app span-3 start-4">
+        <a class="fig" href="https://ee-earthengine85.projects.earthengine.app/view/grid-gdp-emission" aria-label="Open the Grid GDP explorer"><img src="img/grid-gdp.jpg" srcset="img/grid-gdp-320.jpg 320w, img/grid-gdp-700.jpg 700w, img/grid-gdp.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Grid-Level Local GDP Explorer: a world map of GDP grid cells for 2022 beside its layer controls" width="1256" height="837" loading="lazy"></a>
+        <div class="app__text">
+          <h3>Grid GDP and emissions app</h3>
+          <p>Built with Abdulah Rusli and He Du in Carlos Mendez's lab. A Google Earth Engine map of local GDP on a global grid, with NO2 and SO2 layers from Sentinel-5P.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="https://ee-earthengine85.projects.earthengine.app/view/grid-gdp-emission">Open the map</a></div>
+        </div>
+      </article>
+      <article class="app span-3 start-7">
+        <a class="fig" href="https://japan-cv-builder.vercel.app/" aria-label="Open Japan CV Builder"><img src="img/cv-builder.jpg" srcset="img/cv-builder-320.jpg 320w, img/cv-builder-700.jpg 700w, img/cv-builder.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Japan CV Builder's start page beside a sample rirekisho filled in for an applicant from Vietnam" width="1256" height="781" loading="lazy"></a>
+        <div class="app__text">
+          <h3>Japan CV Builder app</h3>
+          <p>A side project. You answer in English and it writes your rirekisho, the Japanese CV form, in Japanese and prints it on A4. Free, in eight languages.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="https://japan-cv-builder.vercel.app/">Try the CV builder</a></div>
+        </div>
+      </article>
+      <article class="app span-3 start-10">
+        <a class="fig" href="https://zbori.app/home" aria-label="Open Zbori"><img src="img/zbori.jpg" srcset="img/zbori-320.jpg 320w, img/zbori-700.jpg 700w, img/zbori.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Zbori's home screen with the next Serbian lesson, Colors, and the lesson path below it" width="1256" height="829" loading="lazy"></a>
+        <div class="app__text">
+          <h3>Zbori Serbian course app</h3>
+          <p>A side project in React, TypeScript and Supabase. Short daily Serbian lessons with speaking practice, in Cyrillic and Latin.</p>
+          <div class="btn-row"><a class="btn btn--secondary" href="https://zbori.app/home">Try Zbori</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="judo" style="--hm: 2" aria-labelledby="judo-h">
     <div class="wrap grid grid--top">
       <div class="span-4">
         <div class="section-head">
-          <h2 id="judo-h">Judo and sumo in Japan</h2>
-          <p>Outside work I train in Japanese martial arts.</p>
+          <h2 id="judo-h">Judo, sumo and music</h2>
+          <p>Outside work I train in Japanese martial arts and make music.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Judo black belt<small>Certified by the Kodokan, the home of judo, in Tokyo.</small></span></li>
           <li><span class="rows__name">Sumo at Nanadaisen 2024<small>Competed for Nagoya University at the games of Japan's seven former imperial universities.</small></span></li>
+          <li><span class="rows__name">Music as KOPA 24<small>My songs are on Spotify, among them "maybe if i don't wake up" and "Nekad" with Eman.</small></span></li>
         </ul>
+        <div class="btn-row"><a class="link" href="https://open.spotify.com/artist/2NP1liFzWFPfg5tgSwz4ng">Listen to KOPA 24 on Spotify</a></div>
       </div>
-      <!-- client slot: replace img/judo.jpg with a judo photograph (4:5, at least 1200 x 1500) -->
-      <figure class="slot span-4 start-5"><img src="img/judo.jpg" alt="Adin at judo practice" width="800" height="1000" loading="lazy" data-source="client" data-subject="judo"></figure>
-      <!-- client slot: replace img/sumo.jpg with a sumo photograph from Nanadaisen 2024 (4:5, at least 1200 x 1500) -->
-      <figure class="slot span-4 start-9"><img src="img/sumo.jpg" alt="Adin competing in sumo at Nanadaisen 2024" width="800" height="1000" loading="lazy" data-source="client" data-subject="sumo"></figure>
+      <figure class="slot span-4 start-5"><img src="img/sumo.jpg" alt="Adin with the Nagoya University sumo team at Nanadaisen 2024, holding certificates after the bouts" width="619" height="774" loading="lazy" data-source="client" data-subject="sumo"></figure>
+      <figure class="slot span-4 start-9"><img src="img/music.jpg" alt="Adin playing bass on stage with his band, the drummer behind him" width="625" height="781" loading="lazy" data-source="client" data-subject="music"></figure>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Contact for analyst roles in Denmark</h2><p class="t-lead">I can start on 1 April 2027 and move anywhere in the EU/EEA without a work permit.</p></div>
@@ -252,8 +296,8 @@
           <a class="nav__logo" href="#top">Adin Mujkanovic</a>
           <p class="footer__lede">Economist and data analyst. Nagoya, moving to Denmark in 2027.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Research</h3><ul><li><a href="#thesis">Thesis findings</a></li><li><a href="#methods">Methods and data</a></li><li><a href="#app">Explorer app</a></li></ul></div>
-        <div class="span-3 footer__col"><h3>About</h3><ul><li><a href="#work">Experience</a></li><li><a href="#judo">Judo and sumo</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Work</h3><ul><li><a href="#work">Work history</a></li><li><a href="#thesis">Thesis findings</a></li><li><a href="#methods">Methods and data</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Projects</h3><ul><li><a href="#apps">Developed apps</a></li><li><a href="#judo">Judo, sumo and music</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Adin Mujkanovic</span>
