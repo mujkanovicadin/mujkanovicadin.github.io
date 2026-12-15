@@ -63,7 +63,9 @@
 @media (min-width: 1024px) { #life .slot { grid-column: auto / span 3; } #life .life-head { grid-column: 1 / span 6; margin-bottom: var(--s-6); } #life .slot:nth-of-type(1) { grid-column: 1 / span 3; } }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: var(--s-2); }
-.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+/* square chrome, as in the McKinsey reference: frames, cards and buttons are zero-radius */
+html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; }
 @media (max-width: 1023px) {
   #thesis .fig, #methods .fig { height: auto; aspect-ratio: 5 / 2; margin-top: var(--s-6); }
   #judo .slot { grid-column: auto / span 6; margin-top: var(--s-6); }
