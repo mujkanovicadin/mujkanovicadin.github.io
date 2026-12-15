@@ -67,6 +67,12 @@
 @media (min-width: 1024px) { #work .wrap > * { align-self: stretch; } #work .work-photo { aspect-ratio: auto; } }
 @media (max-width: 1023px) { #work .work-photo { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-top: var(--s-5); } }
 @media (min-width: 1024px) { #life .slot { grid-column: auto / span 3; } #life .life-head { grid-column: 1 / span 6; margin-bottom: var(--s-6); } #life .slot:nth-of-type(1) { grid-column: 1 / span 3; } }
+.contact-list { list-style: none; margin: var(--s-6) 0 0; padding: 0; max-width: 640px; }
+.contact-list li { display: grid; grid-template-columns: 7rem 1fr; align-items: center; min-height: 52px; border-top: 1px solid color-mix(in oklab, var(--inv-ink, #fff) 18%, transparent); }
+.contact-list li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--inv-ink, #fff) 18%, transparent); }
+.contact-list span { color: var(--muted); font-size: var(--t-label); }
+.contact-list a { color: var(--ink); font-size: var(--t-lead); min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; }
+@media (max-width: 639px) { .contact-list li { grid-template-columns: 5rem 1fr; } .contact-list a { font-size: var(--t-body); } }
 .hero__hello { font-size: var(--t-lead, 20px); color: var(--ink); margin: 0 0 var(--s-3); }
 @media (max-width: 639px) { .hero__hello { font-size: var(--t-body); margin-bottom: var(--s-2); } }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
@@ -338,7 +344,12 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head"><h2 id="close-h">Thanks for visiting my page</h2><p class="t-lead">If you're hiring analysts in Denmark, or want to talk about regional economics, write to me. I can start on 1 April 2027, anywhere in the EU/EEA.</p></div>
-      <div class="btn-row"><a class="btn btn--primary btn--xl" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="https://www.linkedin.com/in/adin-mujkanovic/">Connect on LinkedIn</a></div>
+      <div class="btn-row"><a class="btn btn--primary btn--xl" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <ul class="contact-list" aria-label="Contact details">
+        <li><span>Email</span><a href="mailto:mujkanovic.adin00@gmail.com">mujkanovic.adin00@gmail.com</a></li>
+        <li><span>Phone</span><a href="tel:+819078345190">+81 90 7834 5190</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/adin-mujkanovic/">linkedin.com/in/adin-mujkanovic</a></li>
+      </ul>
     </div>
     <div class="closing__links">
       <div class="grid">
