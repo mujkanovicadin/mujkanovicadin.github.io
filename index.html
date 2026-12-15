@@ -8,11 +8,12 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Adin Mujkanovic: economist and data analyst">
 <meta property="og:description" content="Regional economics research, audit analytics at Deloitte, EU/EEA work rights. Available from April 2027.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://mujkanovicadin.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e8e8e3">
-<!-- <link rel="canonical" href="https://USERNAME.github.io/"> once the GitHub Pages address is known -->
+<link rel="canonical" href="https://mujkanovicadin.github.io/">
+<meta property="og:url" content="https://mujkanovicadin.github.io/">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -57,6 +58,7 @@
   .develop, .fig { aspect-ratio: 2 / 1; margin-top: var(--s-5); }
   .cut-p { display: none; }
   #methods .rows small { display: none; }
+  #app .fig { aspect-ratio: 4 / 3; padding: var(--s-2); }
 }
 </style>
 <script type="application/ld+json">
@@ -72,7 +74,9 @@
   ],
   "knowsLanguage": ["English", "Bosnian", "Croatian", "Serbian", "Japanese"],
   "knowsAbout": ["Regional economics", "Club convergence", "Spatial econometrics", "Audit analytics", "Stata", "Python"],
-  "email": "mailto:mujkanovic.adin00@gmail.com"
+  "email": "mailto:mujkanovic.adin00@gmail.com",
+  "url": "https://mujkanovicadin.github.io/",
+  "sameAs": ["https://github.com/mujkanovicadin"]
 }
 </script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -169,19 +173,19 @@
       <div class="span-6">
         <div class="section-head">
           <h2 id="app-h">Interactive app for the thesis data</h2>
-          <p class="cut-p">An interactive Streamlit app built from the thesis data. Pick a country or a region and see its income path, its club and its neighbours.</p>
+          <p class="cut-p">A Streamlit app on the thesis data that runs in your browser. Pick a country or a region and see its income path and its club.</p>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Maps by year<small>Income per person for all 71 regions, 2000 to 2022.</small></span></li>
-          <li><span class="rows__name">Sigma and beta tests<small>The convergence tests rerun on any subset of countries.</small></span></li>
+          <li><span class="rows__name">Clubs and their paths<small>The three clubs at purchasing power parity, or the four at market exchange rates.</small></span></li>
+          <li><span class="rows__name">Region profiles and tests<small>Any region's income and rank, and the sigma and beta tests on any set of countries.</small></span></li>
         </ul>
-        <ul class="tools" aria-label="Built with">
+        <ul class="tools cut-p" aria-label="Built with">
           <li><img src="assets/icons/python.svg" alt="" width="24" height="24" loading="lazy" data-icon="python">Python</li>
           <li><img src="assets/icons/streamlit.svg" alt="" width="24" height="24" loading="lazy" data-icon="streamlit">Streamlit</li>
         </ul>
-        <div class="btn-row"><a class="btn btn--secondary" href="https://huggingface.co/spaces/mujkanovic-adin/Convergence-exyu">Open the app</a></div>
+        <div class="btn-row"><a class="btn btn--secondary" href="https://mujkanovicadin.github.io/convergence-explorer/">Open the app</a> <a class="link" href="https://github.com/mujkanovicadin/convergence-explorer">See the code on GitHub</a></div>
       </div>
-      <figure class="fig span-6 start-7"><img src="img/lisa_ppp_v3.jpg" srcset="img/lisa_ppp_v3-700.jpg 700w, img/lisa_ppp_v3.jpg 1256w" sizes="(max-width: 1023px) 100vw, 628px" alt="Map of local spatial clusters of regional income across the post-Yugoslav space" width="1256" height="653" loading="lazy"></figure>
+      <figure class="fig span-6 start-7"><img src="img/app-clubs.jpg" srcset="img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 1023px) 100vw, 628px" alt="The convergence explorer app showing the club map and the relative transition paths of the three clubs" width="1256" height="936" loading="lazy"></figure>
     </div>
   </section>
 
