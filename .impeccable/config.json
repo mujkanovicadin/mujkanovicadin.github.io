@@ -126,6 +126,15 @@
         ],
         "createdAt": "2026-12-15T14:17:51.213Z",
         "reason": "Claude triage: design-kit demo pages under assets/, never linked or loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/moments/**"
+        ],
+        "createdAt": "2026-12-15T14:26:19.802Z",
+        "reason": "Claude triage: design-kit moment files under assets/moments, giant-type-pass is not loaded by index.html; kit files must not be edited"
       }
     ]
   }
