@@ -50,6 +50,11 @@
 .app { display: flex; flex-direction: column; gap: var(--s-4); }
 .app__text { display: flex; flex-direction: column; gap: var(--s-3); }
 .app .fig { aspect-ratio: 3 / 2; padding: 0; background: var(--bg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .app { transition: transform var(--m-image, 400ms) cubic-bezier(.2,.7,.2,1); }
+  html:not([data-motion="off"]) .app:hover { transform: translateY(-2px); }
+  html:not([data-motion="off"]) .app:hover .fig img { transform: scale(1.03); }
+}
 .app .fig > img { object-fit: cover !important; object-position: top left; }
 .app .btn-row { margin-top: auto; padding-top: var(--s-2); }
 @media (min-width: 1024px) { #apps .app { align-self: stretch; } .app__text { flex: 1 1 auto; } }
@@ -57,10 +62,13 @@
 .slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #life .slot { aspect-ratio: 3 / 4; }
 #work .work-photo { aspect-ratio: 3 / 4; }
+#methods .rows li:last-child { border-bottom: 0; }
 #work .work-photo img { object-position: 50% 15%; }
 @media (min-width: 1024px) { #work .wrap > * { align-self: stretch; } #work .work-photo { aspect-ratio: auto; } }
 @media (max-width: 1023px) { #work .work-photo { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-top: var(--s-5); } }
 @media (min-width: 1024px) { #life .slot { grid-column: auto / span 3; } #life .life-head { grid-column: 1 / span 6; margin-bottom: var(--s-6); } #life .slot:nth-of-type(1) { grid-column: 1 / span 3; } }
+.hero__hello { font-size: var(--t-lead, 20px); color: var(--ink); margin: 0 0 var(--s-3); }
+@media (max-width: 639px) { .hero__hello { font-size: var(--t-body); margin-bottom: var(--s-2); } }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: var(--s-2); }
 .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
@@ -75,14 +83,24 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
 @media (min-width: 1024px) and (max-width: 1279px) {
   #apps { --h: 2; }
   #apps .app { grid-column: auto / span 6; }
+  #judo .wrap > div.span-3 { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+  #judo .slot:nth-of-type(1) { grid-column: 7 / span 6; grid-row: 1; aspect-ratio: 16 / 10; }
+  #judo .slot:nth-of-type(2) { grid-column: 7 / span 3; grid-row: 2; aspect-ratio: 1 / 1; }
+  #judo .slot:nth-of-type(3) { grid-column: 10 / span 3; grid-row: 2; aspect-ratio: 1 / 1; }
+  .closing__cta .btn-row { flex-direction: column; align-items: stretch; }
+  .closing__cta .btn-row .btn { width: 100%; justify-content: center; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .cut-t { display: none; }
   #judo .slot { grid-column: auto / span 4; }
-  #life .slot { grid-column: span 6; aspect-ratio: 3 / 4; margin-top: var(--s-5); }
-  #apps .app { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
-  #apps .app .fig { grid-column: 1 / span 5; }
-  #apps .app__text { grid-column: 6 / span 7; }
+  :root { --padt: 96px; --padb: 48px; }
+  #life .slot { grid-column: span 6; aspect-ratio: 5 / 4; margin-top: var(--s-5); }
+  #work .work-photo { display: none; }
+  #apps .app .btn-row { display: none; }
+  .closing__cta .btn-row { flex-direction: column; align-items: stretch; }
+  .closing__cta .btn-row .btn { width: 100%; justify-content: center; }
+  #apps .app { grid-column: auto / span 6; }
+  #apps .app .fig { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 639px) {
   #thesis .fig, #methods .fig { aspect-ratio: 2 / 1; margin-top: var(--s-5); }
@@ -136,10 +154,11 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
     <a class="nav__logo" href="#top">Adin Mujkanovic</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#life">About</a></div>
-      <div class="nav__item"><a class="nav__link" href="#work">Experience</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work">Work</a></div>
       <div class="nav__item"><a class="nav__link" href="#thesis">Thesis</a></div>
       <div class="nav__item"><a class="nav__link" href="#apps">Apps</a></div>
       <div class="nav__item"><a class="nav__link" href="#judo">Hobbies</a></div>
+      <div class="nav__item"><a class="nav__link" href="#contact">Contact</a></div>
     </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="mailto:mujkanovic.adin00@gmail.com">Email Adin</a>
@@ -152,8 +171,9 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">I'm Adin, an economist and data analyst</h1>
-        <p class="hero__lead">I audited 20+ clients at Deloitte, automated reporting at an accounting firm and now do market research in Japan. In March 2027 I finish a master's in development economics at Nagoya University.</p>
+        <p class="hero__hello">Hi, I'm Adin. Welcome to my page.</p>
+        <h1 id="hero-h">Economist and data analyst from Sarajevo</h1>
+        <p class="hero__lead">Born in Norway and raised in Sarajevo, I audited 20+ clients at Deloitte. Now I research regional inequality at Nagoya University, graduating in March 2027.</p>
         <ul class="facts cut-p" aria-label="Key facts">
           <li>Norwegian citizen, EU/EEA work rights</li>
           <li>Available from 1 April 2027</li>
@@ -162,7 +182,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
       </div>
       <div class="hero__media span-6 start-7">
         <img src="img/adin-suit.jpg" srcset="img/adin-suit-700.jpg 700w, img/adin-suit.jpg 1100w" sizes="(max-width: 1023px) 100vw, 628px" width="1100" height="1254" alt="Portrait of Adin Mujkanovic in a dark suit and navy tie against a light wall" style="--ly-pos: 50% 25%" fetchpriority="high" data-source="client" data-subject="Adin">
-        <div class="ly-float">
+        <div class="ly-float cut-p">
           <div class="ly-float__row"><span>Based in</span><span>Nagoya, Japan</span></div>
           <div class="ly-float__title">Moving to Denmark in 2027</div>
         </div>
@@ -174,12 +194,12 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
     <div class="wrap grid grid--top">
       <div class="span-6 section-head life-head">
         <h2 id="life-h">Life in Japan</h2>
-        <p>Born in Norway and raised in Sarajevo, I now live in Nagoya. When I'm not on the thesis, I travel around Japan: deer parks, tea houses, temples and the odd mountain climbed for the sunrise.</p>
+        <p>Nagoya is home for now. When I'm not on the thesis, I travel around Japan: deer parks, tea houses, temples and the odd mountain climbed for the sunrise.</p>
       </div>
-      <figure class="slot span-4"><img src="img/life-deer.jpg" srcset="img/life-deer-560.jpg 560w, img/life-deer.jpg 651w" sizes="(max-width: 1023px) 100vw, 420px" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-matcha.jpg" srcset="img/life-matcha-560.jpg 560w, img/life-matcha.jpg 651w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-kimono.jpg" srcset="img/life-kimono-560.jpg 560w, img/life-kimono.jpg 507w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a beige haori over a navy kimono in front of a red temple building" width="507" height="642" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-sunrise.jpg" srcset="img/life-sunrise-560.jpg 560w, img/life-sunrise.jpg 586w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin with a headlamp and a wooden walking stick on a volcanic trail at sunrise" width="586" height="702" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-deer.jpg" srcset="img/life-deer-360.jpg 360w, img/life-deer.jpg 651w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-matcha.jpg" srcset="img/life-matcha-360.jpg 360w, img/life-matcha.jpg 651w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-kimono.jpg" srcset="img/life-kimono-360.jpg 360w, img/life-kimono.jpg 507w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin in a beige haori over a navy kimono in front of a red temple building" width="507" height="642" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-sunrise.jpg" srcset="img/life-sunrise-360.jpg 360w, img/life-sunrise.jpg 586w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin with a headlamp and a wooden walking stick on a volcanic trail at sunrise" width="586" height="702" loading="lazy" data-source="client" data-subject="Adin"></figure>
     </div>
   </section>
 
@@ -191,11 +211,11 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
           <p class="cut-tp">Audit and finance first, research and teaching since.</p>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Audit analyst, Deloitte<small>Sarajevo, 2023 to 2024. Analysed transaction sets of 50,000+ records across 20+ client engagements.</small></span><span class="rows__value">Full-time</span></li>
-          <li class="cut-t"><span class="rows__name">Accounting associate, MB Accounting<small>Sarajevo, 2023. Automated monthly Excel reports for 20+ clients, cutting processing time by about half.</small></span><span class="rows__value">Full-time</span></li>
-          <li><span class="rows__name">Marketing and research assistant, JPN International<small>Japan, 2026 to now. Reports on which vehicle auction categories sell most profitably.</small></span><span class="rows__value">Part-time</span></li>
-          <li class="cut-t"><span class="rows__name">English teacher, ECC and GLEC<small>Nagoya, 2025 to now. 20 to 25 classes a week for 200+ learners at two schools. I also led intercultural project lessons.</small></span><span class="rows__value">Part-time</span></li>
-          <li><span class="rows__name">City tour guide, Insider Sarajevo<small>Since 2018. Groups of up to 30 visitors in four languages, rated 4.5 out of 5.</small></span><span class="rows__value">Seasonal</span></li>
+          <li><span class="rows__name">Audit analyst, Deloitte<small>Analysed transaction sets of 50,000+ records across 20+ client engagements. Sarajevo, 2023 to 2024.</small></span><span class="rows__value">Full-time</span></li>
+          <li class="cut-t"><span class="rows__name">Accounting associate, MB Accounting<small>Automated monthly Excel reports for 20+ clients, cutting processing time by about half. Sarajevo, 2023.</small></span><span class="rows__value">Full-time</span></li>
+          <li><span class="rows__name">Marketing and research assistant, JPN International<small>Reports on which vehicle auction categories sell most profitably. Japan, 2026 to now.</small></span><span class="rows__value">Part-time</span></li>
+          <li class="cut-t"><span class="rows__name">English teacher, ECC and GLEC<small>20 to 25 classes a week for 200+ learners at two schools, including intercultural project lessons I led. Nagoya, 2025 to now.</small></span><span class="rows__value">Part-time</span></li>
+          <li><span class="rows__name">City tour guide, Insider Sarajevo<small>Groups of up to 30 visitors in four languages, rated 4.5 out of 5. Sarajevo, since 2018.</small></span><span class="rows__value">Seasonal</span></li>
         </ul>
       </div>
       <div class="span-3 start-7 stack-4">
@@ -221,7 +241,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
       <div class="span-6">
         <div class="section-head">
           <h2 id="thesis-h">Master's thesis on income gaps in the former Yugoslavia</h2>
-          <p class="cut-p">In 2022 the Ljubljana region was almost six times richer per person than Polog, the poorest region in North Macedonia. I tested whether such gaps are closing across 71 regions from 2000 to 2022.</p>
+          <p class="cut-p">I grew up in Sarajevo, inside the region this thesis studies. In 2022 the Ljubljana region was almost six times richer per person than Polog, the poorest region in North Macedonia. I tested whether such gaps are closing across 71 regions from 2000 to 2022.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">The gaps close slowly<small>Income dispersion fell 20%, but at 1.6% a year half the gap takes about 44 years to close.</small></span></li>
@@ -237,7 +257,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="methods-h">Thesis methods and data</h2>
+          <h2 id="methods-h">Methods and data behind the thesis</h2>
           <p class="cut-tp">Supervised by Carlos Mendez at the Graduate School of International Development. Submission in March 2027.</p>
         </div>
         <ul class="rows">
@@ -246,6 +266,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
           <li><span class="rows__name">Ordered and binary logits<small>Club membership on sectors, human capital, urbanisation and infrastructure, with spatial lags.</small></span></li>
           <li class="cut-tp"><span class="rows__name">Price basis check<small>At market exchange rates four clubs appear, split along national price levels.</small></span></li>
         </ul>
+        <div class="btn-row"><a class="link" href="https://mujkanovicadin.github.io/convergence-explorer/">Explore the data in the app</a></div>
       </div>
       <figure class="fig span-6 start-7"><img src="img/club_averages_ppp_v3.jpg" srcset="img/club_averages_ppp_v3-700.jpg 700w, img/club_averages_ppp_v3.jpg 1152w" sizes="(max-width: 1023px) 100vw, 628px" alt="Line chart of the average relative income path of each club from 2000 to 2022: club 1 above 1, club 2 near 0.97, club 3 near 0.92" width="1152" height="799" loading="lazy"></figure>
     </div>
@@ -258,7 +279,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         <p class="cut-tp">Four apps I built: one from the thesis, one with colleagues from my lab, and two side projects.</p>
       </div>
       <article class="app span-3">
-        <a class="fig" href="https://mujkanovicadin.github.io/convergence-explorer/" aria-label="Open the Convergence explorer"><img src="img/app-clubs.jpg" srcset="img/app-clubs-320.jpg 320w, img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Convergence explorer overview: headline figures and a map of GDP per capita across the regions" width="1256" height="784" loading="lazy"></a>
+        <a class="fig m-zoom" href="https://mujkanovicadin.github.io/convergence-explorer/" aria-label="Open the Convergence explorer"><img src="img/app-clubs.jpg" srcset="img/app-clubs-320.jpg 320w, img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Convergence explorer overview: headline figures and a map of GDP per capita across the regions" width="1256" height="784" loading="lazy"></a>
         <div class="app__text">
           <h3>Convergence explorer app</h3>
           <p>The thesis data in a Python and Streamlit app that runs in your browser. Maps, convergence tests and the three clubs for any years and countries.</p>
@@ -266,7 +287,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         </div>
       </article>
       <article class="app span-3 start-4">
-        <a class="fig" href="https://ee-earthengine85.projects.earthengine.app/view/grid-gdp-emission" aria-label="Open the Grid GDP explorer"><img src="img/grid-gdp.jpg" srcset="img/grid-gdp-320.jpg 320w, img/grid-gdp-700.jpg 700w, img/grid-gdp.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Grid-Level Local GDP Explorer: a world map of GDP grid cells for 2022 beside its layer controls" width="1256" height="837" loading="lazy"></a>
+        <a class="fig m-zoom" href="https://ee-earthengine85.projects.earthengine.app/view/grid-gdp-emission" aria-label="Open the Grid GDP explorer"><img src="img/grid-gdp.jpg" srcset="img/grid-gdp-320.jpg 320w, img/grid-gdp-700.jpg 700w, img/grid-gdp.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Grid-Level Local GDP Explorer: a world map of GDP grid cells for 2022 beside its layer controls" width="1256" height="837" loading="lazy"></a>
         <div class="app__text">
           <h3>Grid GDP and emissions app</h3>
           <p>Built with Abdulah Rusli and He Du in Carlos Mendez's lab. A Google Earth Engine map of local GDP on a global grid, with NO2 and SO2 layers from Sentinel-5P.</p>
@@ -274,7 +295,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         </div>
       </article>
       <article class="app span-3 start-7">
-        <a class="fig" href="https://japan-cv-builder.vercel.app/" aria-label="Open Japan CV Builder"><img src="img/cv-builder.jpg" srcset="img/cv-builder-320.jpg 320w, img/cv-builder-700.jpg 700w, img/cv-builder.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Japan CV Builder's start page beside a sample rirekisho filled in for an applicant from Vietnam" width="1256" height="781" loading="lazy"></a>
+        <a class="fig m-zoom" href="https://japan-cv-builder.vercel.app/" aria-label="Open Japan CV Builder"><img src="img/cv-builder.jpg" srcset="img/cv-builder-320.jpg 320w, img/cv-builder-700.jpg 700w, img/cv-builder.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Japan CV Builder's start page beside a sample rirekisho filled in for an applicant from Vietnam" width="1256" height="781" loading="lazy"></a>
         <div class="app__text">
           <h3>Japan CV Builder app</h3>
           <p>A side project. You answer in English and it writes your rirekisho, the Japanese CV form, in Japanese and prints it on A4. Free, in eight languages.</p>
@@ -282,7 +303,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         </div>
       </article>
       <article class="app span-3 start-10">
-        <a class="fig" href="https://zbori.app/home" aria-label="Open Zbori"><img src="img/zbori.jpg" srcset="img/zbori-320.jpg 320w, img/zbori-700.jpg 700w, img/zbori.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Zbori's home screen with the next Serbian lesson, Colors, and the lesson path below it" width="1256" height="829" loading="lazy"></a>
+        <a class="fig m-zoom" href="https://zbori.app/home" aria-label="Open Zbori"><img src="img/zbori.jpg" srcset="img/zbori-320.jpg 320w, img/zbori-700.jpg 700w, img/zbori.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="Zbori's home screen with the next Serbian lesson, Colors, and the lesson path below it" width="1256" height="829" loading="lazy"></a>
         <div class="app__text">
           <h3>Zbori Serbian course app</h3>
           <p>A side project in React, TypeScript and Supabase. Short daily Serbian lessons with speaking practice, in Cyrillic and Latin.</p>
@@ -307,8 +328,8 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         <div class="btn-row"><a class="link" href="https://open.spotify.com/artist/2NP1liFzWFPfg5tgSwz4ng">Listen to KOPA 24 on Spotify</a></div>
       </div>
       <figure class="slot span-3 start-4"><img src="img/judo-team.jpg" srcset="img/judo-team-560.jpg 560w, img/judo-team.jpg 709w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 320px" alt="Adin's judo team in a huddle on the mat before a match at a tournament" width="709" height="945" loading="lazy" data-source="client" data-subject="judo"></figure>
-      <figure class="slot span-3 start-7"><img src="img/sumo.jpg" alt="Adin with the Nagoya University sumo team at Nanadaisen 2024, holding certificates after the bouts" width="619" height="774" loading="lazy" data-source="client" data-subject="sumo"></figure>
-      <figure class="slot span-3 start-10"><img src="img/music.jpg" alt="Adin playing bass on stage with his band, the drummer behind him" width="625" height="781" loading="lazy" data-source="client" data-subject="music"></figure>
+      <figure class="slot span-3 start-7"><img src="img/sumo.jpg" srcset="img/sumo-360.jpg 360w, img/sumo.jpg 619w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin with the Nagoya University sumo team at Nanadaisen 2024, holding certificates after the bouts" width="619" height="774" loading="lazy" data-source="client" data-subject="sumo"></figure>
+      <figure class="slot span-3 start-10"><img src="img/music.jpg" srcset="img/music-360.jpg 360w, img/music.jpg 625w" sizes="(max-width: 1023px) 50vw, 320px" alt="Adin playing bass on stage with his band, the drummer behind him" width="625" height="781" loading="lazy" data-source="client" data-subject="music"></figure>
     </div>
   </section>
 </main>
@@ -316,7 +337,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
 <footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Contact for analyst roles in Denmark</h2><p class="t-lead">I can start on 1 April 2027 and move anywhere in the EU/EEA without a work permit.</p></div>
+      <div class="section-head"><h2 id="close-h">Thanks for visiting my page</h2><p class="t-lead">If you're hiring analysts in Denmark, or want to talk about regional economics, write to me. I can start on 1 April 2027, anywhere in the EU/EEA.</p></div>
       <div class="btn-row"><a class="btn btn--primary btn--xl" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="link" href="https://www.linkedin.com/in/adin-mujkanovic/">Connect on LinkedIn</a></div>
     </div>
     <div class="closing__links">
