@@ -54,6 +54,24 @@
         ],
         "createdAt": "2026-12-15T12:00:10.532Z",
         "reason": "Claude triage: kit demo page in assets/ui, not loaded by the site, which uses Albert Sans"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "assets/ui/cards.html"
+        ],
+        "createdAt": "2026-12-15T12:45:00.070Z",
+        "reason": "Claude triage: kit demo page in assets/ui, never linked or loaded by index.html (it loads only assets/ui/cards.css); kit files must not be edited"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/ui/cards.html"
+        ],
+        "createdAt": "2026-12-15T12:45:00.212Z",
+        "reason": "Claude triage: kit demo page in assets/ui, never linked or loaded by index.html (it loads only assets/ui/cards.css); kit files must not be edited"
       }
     ]
   }
