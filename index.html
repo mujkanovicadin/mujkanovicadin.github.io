@@ -67,11 +67,17 @@
 @media (min-width: 1024px) { #work .wrap > * { align-self: stretch; } #work .work-photo { aspect-ratio: auto; } }
 @media (max-width: 1023px) { #work .work-photo { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-top: var(--s-5); } }
 @media (min-width: 1024px) { #life .slot { grid-column: auto / span 3; } #life .life-head { grid-column: 1 / span 6; margin-bottom: var(--s-6); } #life .slot:nth-of-type(1) { grid-column: 1 / span 3; } }
-.contact-list { list-style: none; margin: var(--s-6) 0 0; padding: 0; max-width: 640px; }
+.contact-list { list-style: none; margin: var(--s-6) 0 0; padding: 0; }
 .contact-list li { display: grid; grid-template-columns: 7rem 1fr; align-items: center; min-height: 52px; border-top: 1px solid color-mix(in oklab, var(--inv-ink, #fff) 18%, transparent); }
 .contact-list li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--inv-ink, #fff) 18%, transparent); }
 .contact-list span { color: var(--muted); font-size: var(--t-label); }
 .contact-list a { color: var(--ink); font-size: var(--t-lead); min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; }
+@media (min-width: 1024px) {
+  .closing__cta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-6); align-content: start; }
+  .closing__cta > .section-head, .closing__cta > .btn-row { grid-column: 1 / span 6; }
+  .closing__cta > .contact-list { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: end; margin: 0; max-width: none; }
+}
+@media (max-width: 1023px) { .contact-list { margin-top: var(--s-4); } .contact-list li { min-height: 48px; } }
 @media (max-width: 639px) { .contact-list li { grid-template-columns: 5rem 1fr; } .contact-list a { font-size: var(--t-body); } }
 .hero__hello { font-size: var(--t-lead, 20px); color: var(--ink); margin: 0 0 var(--s-3); }
 @media (max-width: 639px) { .hero__hello { font-size: var(--t-body); margin-bottom: var(--s-2); } }
@@ -100,7 +106,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   .cut-t { display: none; }
   #judo .slot { grid-column: auto / span 4; }
   :root { --padt: 96px; --padb: 48px; }
-  #life .slot { grid-column: span 6; aspect-ratio: 5 / 4; margin-top: var(--s-5); }
+  #life .slot { grid-column: span 6; aspect-ratio: 20 / 19; margin-top: var(--s-5); }
   #work .work-photo { display: none; }
   #apps .app .btn-row { display: none; }
   .closing__cta .btn-row { flex-direction: column; align-items: stretch; }
@@ -117,7 +123,10 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   #apps .app .btn-row { display: none; }
   #judo .slot { grid-column: span 6; }
   #judo .slot:first-of-type { grid-column: 1 / -1; }
-  #life .slot { grid-column: span 6; aspect-ratio: 2 / 3; }
+  #life .slot { grid-column: span 6; aspect-ratio: 3 / 4; }
+  #thesis .fig { aspect-ratio: 5 / 2; }
+  .tools { justify-content: space-between; flex-wrap: nowrap; gap: var(--s-2); }
+  .closing__links .footer__col, .closing__links .footer__lede { display: none; }
 }
 </style>
 <script type="application/ld+json">
@@ -289,7 +298,8 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         <div class="app__text">
           <h3>Convergence explorer app</h3>
           <p>The thesis data in a Python and Streamlit app that runs in your browser. Maps, convergence tests and the three clubs for any years and countries.</p>
-          <div class="btn-row"><a class="btn btn--secondary" href="https://mujkanovicadin.github.io/convergence-explorer/">Open the explorer</a> <a class="link cut-tp" href="https://github.com/mujkanovicadin/convergence-explorer">See the code</a></div>
+          <p class="cut-tp"><a class="link" href="https://github.com/mujkanovicadin/convergence-explorer">See the code</a></p>
+          <div class="btn-row"><a class="btn btn--secondary" href="https://mujkanovicadin.github.io/convergence-explorer/">Open the explorer</a></div>
         </div>
       </article>
       <article class="app span-3 start-4">
@@ -367,6 +377,20 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
     </div>
   </div>
 </footer>
+<script>
+/* nav: mark the link of the section on screen */
+(() => {
+  const links = [...document.querySelectorAll('.nav__links .nav__link[href^="#"]')];
+  const map = new Map(links.map(a => [document.querySelector(a.getAttribute('href')), a]).filter(([el]) => el));
+  if (!('IntersectionObserver' in window) || !map.size) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.removeAttribute('aria-current'));
+    map.get(e.target).setAttribute('aria-current', 'page');
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  map.forEach((a, el) => io.observe(el));
+})();
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
