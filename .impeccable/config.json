@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T11:44:30.611Z",
+        "reason": "Claude triage: hits are hairline row dividers in the work, methods and hobby lists and full-bleed coloured sections whose .wrap carries the page gutter; no text sits in a boxed container"
+      }
+    ]
   }
 }
