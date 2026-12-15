@@ -18,6 +18,24 @@
         ],
         "createdAt": "2026-12-15T11:44:30.611Z",
         "reason": "Claude triage: hits are hairline row dividers in the work, methods and hobby lists and full-bleed coloured sections whose .wrap carries the page gutter; no text sits in a boxed container"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T11:59:50.236Z",
+        "reason": "Claude triage: only source is the unused .ly-live rule in the kit's assets/layout/layout.css; no element uses it and site-kind other disables the animation"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-15T11:59:50.527Z",
+        "reason": "Claude triage: only source is the kit's unused .hero__stage background in assets/layout/layout.css; the page has no .hero__stage element"
       }
     ]
   }
