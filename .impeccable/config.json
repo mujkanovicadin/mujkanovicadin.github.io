@@ -36,6 +36,24 @@
         ],
         "createdAt": "2026-12-15T11:59:50.527Z",
         "reason": "Claude triage: only source is the kit's unused .hero__stage background in assets/layout/layout.css; the page has no .hero__stage element"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/ui/**"
+        ],
+        "createdAt": "2026-12-15T12:00:10.120Z",
+        "reason": "Claude triage: unused design-kit demo fragments copied with the kit; index.html loads nothing from assets/ui and kit files must not be edited"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "assets/ui/**"
+        ],
+        "createdAt": "2026-12-15T12:00:10.532Z",
+        "reason": "Claude triage: kit demo page in assets/ui, not loaded by the site, which uses Albert Sans"
       }
     ]
   }
