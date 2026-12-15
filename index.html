@@ -56,8 +56,11 @@
 .slot { margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; }
 .slot > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #life .slot { aspect-ratio: 3 / 4; }
-@media (min-width: 1024px) { #life { --h: 2; } }
-@media (min-width: 1280px) { #life .slot { aspect-ratio: 5 / 8; } }
+#work .work-photo { aspect-ratio: 3 / 4; }
+#work .work-photo img { object-position: 50% 15%; }
+@media (min-width: 1024px) { #work .wrap > * { align-self: stretch; } #work .work-photo { aspect-ratio: auto; } }
+@media (max-width: 1023px) { #work .work-photo { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-top: var(--s-5); } }
+@media (min-width: 1024px) { #life .slot { grid-column: auto / span 3; } #life .life-head { grid-column: 1 / span 6; margin-bottom: var(--s-6); } #life .slot:nth-of-type(1) { grid-column: 1 / span 3; } }
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: var(--s-2); }
 .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -69,13 +72,12 @@
 }
 @media (min-width: 1024px) and (max-width: 1279px) {
   #apps { --h: 2; }
-  #life .slot { aspect-ratio: 2 / 3; }
   #apps .app { grid-column: auto / span 6; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .cut-t { display: none; }
-  #life .slot { grid-column: span 6; aspect-ratio: 1 / 1; margin-top: var(--s-5); }
-  #life .slot:first-of-type { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  #judo .slot { grid-column: auto / span 4; }
+  #life .slot { grid-column: span 6; aspect-ratio: 3 / 4; margin-top: var(--s-5); }
   #apps .app { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
   #apps .app .fig { grid-column: 1 / span 5; }
   #apps .app__text { grid-column: 6 / span 7; }
@@ -87,9 +89,9 @@
   #apps .app { margin-top: var(--s-4); gap: var(--s-3); }
   #apps .app .fig { aspect-ratio: 5 / 2; }
   #apps .app .btn-row { display: none; }
-  #judo .slot { grid-column: 1 / -1; }
-  #life .slot { grid-column: span 6; aspect-ratio: 1 / 2; }
-  #life .slot:first-of-type { grid-column: 1 / -1; aspect-ratio: 3 / 5; }
+  #judo .slot { grid-column: span 6; }
+  #judo .slot:first-of-type { grid-column: 1 / -1; }
+  #life .slot { grid-column: span 6; aspect-ratio: 2 / 3; }
 }
 </style>
 <script type="application/ld+json">
@@ -166,17 +168,16 @@
     </div></div>
   </section>
 
-  <section class="section" id="life" style="--hm: 2" aria-labelledby="life-h">
+  <section class="section" id="life" aria-labelledby="life-h">
     <div class="wrap grid grid--top">
-      <div class="span-4 section-head">
+      <div class="span-6 section-head life-head">
         <h2 id="life-h">Life in Japan</h2>
         <p>Born in Norway and raised in Sarajevo, I now live in Nagoya. When I'm not on the thesis, I travel around Japan: deer parks, tea houses, temples and the odd mountain climbed for the sunrise.</p>
       </div>
-      <figure class="slot span-4"><img src="img/life-deer.jpg" srcset="img/life-deer-360.jpg 360w, img/life-deer.jpg 651w" sizes="(max-width: 1023px) 100vw, 420px" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-matcha.jpg" srcset="img/life-matcha-360.jpg 360w, img/life-matcha.jpg 651w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-kimono.jpg" srcset="img/life-kimono-360.jpg 360w, img/life-kimono.jpg 507w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a beige haori over a navy kimono in front of a red temple building" width="507" height="642" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-sunrise.jpg" srcset="img/life-sunrise-360.jpg 360w, img/life-sunrise.jpg 586w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin with a headlamp and a wooden walking stick on a volcanic trail at sunrise" width="586" height="702" loading="lazy" data-source="client" data-subject="Adin"></figure>
-      <figure class="slot span-4"><img src="img/life-kyoto.jpg" srcset="img/life-kyoto-360.jpg 360w, img/life-kyoto.jpg 695w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin taking a selfie with an antlered deer on a lawn" width="695" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-deer.jpg" srcset="img/life-deer-560.jpg 560w, img/life-deer.jpg 651w" sizes="(max-width: 1023px) 100vw, 420px" alt="Adin crouching on the grass in a park, feeding a deer" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-matcha.jpg" srcset="img/life-matcha-560.jpg 560w, img/life-matcha.jpg 651w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a kimono holding a bowl of matcha at a tea house" width="651" height="869" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-kimono.jpg" srcset="img/life-kimono-560.jpg 560w, img/life-kimono.jpg 507w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin in a beige haori over a navy kimono in front of a red temple building" width="507" height="642" loading="lazy" data-source="client" data-subject="Adin"></figure>
+      <figure class="slot span-4"><img src="img/life-sunrise.jpg" srcset="img/life-sunrise-560.jpg 560w, img/life-sunrise.jpg 586w" sizes="(max-width: 1023px) 50vw, 420px" alt="Adin with a headlamp and a wooden walking stick on a volcanic trail at sunrise" width="586" height="702" loading="lazy" data-source="client" data-subject="Adin"></figure>
     </div>
   </section>
 
@@ -191,11 +192,11 @@
           <li><span class="rows__name">Audit analyst, Deloitte<small>Sarajevo, 2023 to 2024. Analysed transaction sets of 50,000+ records across 20+ client engagements.</small></span><span class="rows__value">Full-time</span></li>
           <li class="cut-t"><span class="rows__name">Accounting associate, MB Accounting<small>Sarajevo, 2023. Automated monthly Excel reports for 20+ clients, cutting processing time by about half.</small></span><span class="rows__value">Full-time</span></li>
           <li><span class="rows__name">Marketing and research assistant, JPN International<small>Japan, 2026 to now. Reports on which vehicle auction categories sell most profitably.</small></span><span class="rows__value">Part-time</span></li>
-          <li class="cut-t"><span class="rows__name">English teacher, ECC and GLEC<small>Nagoya, 2025 to now. 20 to 25 classes a week for 200+ learners at two schools.</small></span><span class="rows__value">Part-time</span></li>
+          <li class="cut-t"><span class="rows__name">English teacher, ECC and GLEC<small>Nagoya, 2025 to now. 20 to 25 classes a week for 200+ learners at two schools. I also led intercultural project lessons.</small></span><span class="rows__value">Part-time</span></li>
           <li><span class="rows__name">City tour guide, Insider Sarajevo<small>Since 2018. Groups of up to 30 visitors in four languages, rated 4.5 out of 5.</small></span><span class="rows__value">Seasonal</span></li>
         </ul>
       </div>
-      <div class="span-6 start-7 stack-4">
+      <div class="span-3 start-7 stack-4">
         <h3>Education</h3>
         <p>Master of International Development, Nagoya University, 2025 to 2027.</p>
         <p>Bachelor of Financial Management, School of Economics and Business, Sarajevo, 2018 to 2022.</p>
@@ -209,6 +210,7 @@
           <li><img src="assets/icons/github.svg" alt="" width="24" height="24" loading="lazy" data-icon="github" class="ic-ink">GitHub</li>
         </ul>
       </div>
+      <figure class="slot span-3 start-10 work-photo"><img src="img/work-teaching.jpg" srcset="img/work-teaching-360.jpg 360w, img/work-teaching.jpg 900w" sizes="(max-width: 1023px) 100vw, 640px" alt="Adin at a whiteboard leading an intercultural lesson about Bosnia and Herzegovina" width="900" height="1200" loading="lazy" data-source="client" data-subject="Adin"></figure>
     </div>
   </section>
 
@@ -290,7 +292,7 @@
 
   <section class="section" id="judo" style="--hm: 2" aria-labelledby="judo-h">
     <div class="wrap grid grid--top">
-      <div class="span-4">
+      <div class="span-3">
         <div class="section-head">
           <h2 id="judo-h">Judo, sumo and music</h2>
           <p>Outside work I train in Japanese martial arts and make music.</p>
@@ -302,8 +304,9 @@
         </ul>
         <div class="btn-row"><a class="link" href="https://open.spotify.com/artist/2NP1liFzWFPfg5tgSwz4ng">Listen to KOPA 24 on Spotify</a></div>
       </div>
-      <figure class="slot span-4 start-5"><img src="img/sumo.jpg" alt="Adin with the Nagoya University sumo team at Nanadaisen 2024, holding certificates after the bouts" width="619" height="774" loading="lazy" data-source="client" data-subject="sumo"></figure>
-      <figure class="slot span-4 start-9"><img src="img/music.jpg" alt="Adin playing bass on stage with his band, the drummer behind him" width="625" height="781" loading="lazy" data-source="client" data-subject="music"></figure>
+      <figure class="slot span-3 start-4"><img src="img/judo-team.jpg" srcset="img/judo-team-560.jpg 560w, img/judo-team.jpg 709w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 320px" alt="Adin's judo team in a huddle on the mat before a match at a tournament" width="709" height="945" loading="lazy" data-source="client" data-subject="judo"></figure>
+      <figure class="slot span-3 start-7"><img src="img/sumo.jpg" alt="Adin with the Nagoya University sumo team at Nanadaisen 2024, holding certificates after the bouts" width="619" height="774" loading="lazy" data-source="client" data-subject="sumo"></figure>
+      <figure class="slot span-3 start-10"><img src="img/music.jpg" alt="Adin playing bass on stage with his band, the drummer behind him" width="625" height="781" loading="lazy" data-source="client" data-subject="music"></figure>
     </div>
   </section>
 </main>
