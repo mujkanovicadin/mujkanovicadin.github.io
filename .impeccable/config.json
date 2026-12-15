@@ -44,7 +44,7 @@
           "assets/ui/**"
         ],
         "createdAt": "2026-12-15T12:00:10.120Z",
-        "reason": "Claude triage: unused design-kit demo fragments copied with the kit; index.html loads nothing from assets/ui and kit files must not be edited"
+        "reason": "Claude triage: unused design-kit demo fragments copied with the kit; index.html loads only assets/ui/cards.css, never the search fragment, and kit files must not be edited"
       },
       {
         "rule": "overused-font",
