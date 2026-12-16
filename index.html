@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Adin Mujkanovic: economist and data analyst</title>
-<meta name="description" content="Economist and data analyst with Deloitte audit experience, finishing a master's at Nagoya University in March 2027. Norwegian citizen, available in Denmark from April 2027.">
+<meta name="description" content="Economist and data analyst with Deloitte audit experience, finishing a master's at Nagoya University in March 2027. Norwegian citizen, open to roles worldwide from April 2027.">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Adin Mujkanovic: economist and data analyst">
-<meta property="og:description" content="Regional economics research, audit analytics at Deloitte, EU/EEA work rights. Available from April 2027.">
+<meta property="og:description" content="Regional economics research and audit analytics at Deloitte. Open to roles worldwide from April 2027.">
 <meta property="og:image" content="https://mujkanovicadin.github.io/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -84,6 +84,12 @@
 .facts { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-5); color: var(--muted); }
 .facts li { display: flex; align-items: center; gap: var(--s-2); }
 .facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); margin: var(--s-2) 0 var(--s-5); }
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-1); }
+.stats dd { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: var(--t-h2); line-height: 1; letter-spacing: -0.02em; color: var(--ink); }
+.stats dt { font-size: var(--t-label); color: var(--muted); max-width: 16ch; }
+@media (max-width: 639px) { .stats { margin-bottom: var(--s-4); } }
+@media (max-width: 1023px) { #thesis .rows small { display: none; } }
 /* square chrome, as in the McKinsey reference: frames, cards and buttons are zero-radius */
 html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px; }
 @media (max-width: 1023px) {
@@ -124,7 +130,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   #judo .slot { grid-column: span 6; }
   #judo .slot:first-of-type { grid-column: 1 / -1; }
   #life .slot { grid-column: span 6; aspect-ratio: 3 / 4; }
-  #thesis .fig { aspect-ratio: 5 / 2; }
+  #thesis .fig { aspect-ratio: 16 / 10; }
   .tools { justify-content: space-between; flex-wrap: nowrap; gap: var(--s-2); }
   .closing__links .footer__col, .closing__links .footer__lede { display: none; }
 }
@@ -159,7 +165,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
      deal: hero split, nav nav-centre, close close-type, footer footer-columns, rhythm surface-pairs,
      buttons solid, radius sharp (McKinsey reference via awesome-design-md), mark wordmark, grounds none
      palette: client brand through start.mjs brand, navy ink #13233a and blue accent #1f5fbf on a warm
-     paper ground (the finance and consulting register Danish employers read as serious; ui-ux-pro-max
+     paper ground (the finance and consulting register employers read as serious; ui-ux-pro-max
      "monochrome + blue accent" for a professional portfolio), type albert
      order: who Adin is, work history, the thesis as its own navy band, developed apps, judo
      moments: picture-develops on the thesis map (#thesis) -->
@@ -199,7 +205,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
         <img src="img/adin-suit.jpg" srcset="img/adin-suit-700.jpg 700w, img/adin-suit.jpg 1100w" sizes="(max-width: 1023px) 100vw, 628px" width="1100" height="1254" alt="Portrait of Adin Mujkanovic in a dark suit and navy tie against a light wall" style="--ly-pos: 50% 25%" fetchpriority="high" data-source="client" data-subject="Adin">
         <div class="ly-float cut-p">
           <div class="ly-float__row"><span>Based in</span><span>Nagoya, Japan</span></div>
-          <div class="ly-float__title">Moving to Denmark in 2027</div>
+          <div class="ly-float__title">Open to roles worldwide</div>
         </div>
       </div>
     </div></div>
@@ -223,7 +229,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
       <div class="span-6">
         <div class="section-head">
           <h2 id="work-h">Work history</h2>
-          <p class="cut-tp">Audit and finance first, research and teaching since.</p>
+          <p class="cut-tp">Deloitte audit first, then car-auction data, a thesis and classrooms.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Audit analyst, Deloitte<small>Analysed transaction sets of 50,000+ records across 20+ client engagements. Sarajevo, 2023 to 2024.</small></span><span class="rows__value">Full-time</span></li>
@@ -258,6 +264,11 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
           <h2 id="thesis-h">Master's thesis on income gaps in the former Yugoslavia</h2>
           <p class="cut-p">I grew up in Sarajevo, inside the region this thesis studies. In 2022 the Ljubljana region was almost six times richer per person than Polog, the poorest region in North Macedonia. I tested whether such gaps are closing across 71 regions from 2000 to 2022.</p>
         </div>
+        <dl class="stats" aria-label="Key thesis figures">
+          <div><dt>Richest region against the poorest</dt><dd>6&times;</dd></div>
+          <div><dt>Years to halve the gap</dt><dd>44</dd></div>
+          <div><dt>Convergence clubs</dt><dd>3</dd></div>
+        </dl>
         <ul class="rows">
           <li><span class="rows__name">The gaps close slowly<small>Income dispersion fell 20%, but at 1.6% a year half the gap takes about 44 years to close.</small></span></li>
           <li><span class="rows__name">Regions form three clubs<small>48, 20 and 3 regions, each converging to its own path. The top club spans all seven countries.</small></span></li>
@@ -272,7 +283,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
     <div class="wrap grid grid--top">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="methods-h">Methods and data behind the thesis</h2>
+          <h2 id="methods-h">The data and tests behind the thesis</h2>
           <p class="cut-tp">Supervised by Carlos Mendez at the Graduate School of International Development. Submission in March 2027.</p>
         </div>
         <ul class="rows">
@@ -290,8 +301,8 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
   <section class="section ground-surface" id="apps" style="--hm: 2" aria-labelledby="apps-h">
     <div class="wrap grid grid--top">
       <div class="span-12 section-head">
-        <h2 id="apps-h">Developed apps</h2>
-        <p class="cut-tp">Four apps I built: one from the thesis, one with colleagues from my lab, and two side projects.</p>
+        <h2 id="apps-h">Four apps, all live</h2>
+        <p class="cut-tp">One from the thesis, one from my lab and two I built for fun. Open one and try it.</p>
       </div>
       <article class="app span-3">
         <a class="fig m-zoom" href="https://mujkanovicadin.github.io/convergence-explorer/" aria-label="Open the Convergence explorer"><img src="img/app-clubs.jpg" srcset="img/app-clubs-320.jpg 320w, img/app-clubs-700.jpg 700w, img/app-clubs.jpg 1256w" sizes="(max-width: 639px) 100vw, (max-width: 1279px) 45vw, 300px" alt="The Convergence explorer overview: headline figures and a map of GDP per capita across the regions" width="1256" height="784" loading="lazy"></a>
@@ -334,7 +345,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
       <div class="span-3">
         <div class="section-head">
           <h2 id="judo-h">Judo, sumo and music</h2>
-          <p>Outside work I train in Japanese martial arts and make music.</p>
+          <p>Off the clock I train on the judo mat, step into a sumo ring now and then, and write songs.</p>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Judo black belt<small>Certified by the Kodokan, the home of judo, in Tokyo.</small></span></li>
@@ -353,7 +364,7 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
 <footer class="footer closing ground-inverse" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head"><h2 id="close-h">Thanks for visiting my page</h2><p class="t-lead">If you're hiring analysts in Denmark, or want to talk about regional economics, write to me. I can start on 1 April 2027, anywhere in the EU/EEA.</p></div>
+      <div class="section-head"><h2 id="close-h">Thanks for visiting my page</h2><p class="t-lead">If you need an analyst who can check a dataset, model it and explain it in plain words, write to me. I can start on 1 April 2027, wherever the job is.</p></div>
       <div class="btn-row"><a class="btn btn--primary btn--xl" href="mailto:mujkanovic.adin00@gmail.com">Email Adin<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       <ul class="contact-list" aria-label="Contact details">
         <li><span>Email</span><a href="mailto:mujkanovic.adin00@gmail.com">mujkanovic.adin00@gmail.com</a></li>
@@ -365,9 +376,9 @@ html[data-radius="sharp"] { --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-btn: 0px;
       <div class="grid">
         <div class="span-6 stack-5">
           <a class="nav__logo" href="#top">Adin Mujkanovic</a>
-          <p class="footer__lede">Economist and data analyst. Nagoya, moving to Denmark in 2027.</p>
+          <p class="footer__lede">Economist and data analyst in Nagoya, open to roles worldwide from April 2027.</p>
         </div>
-        <div class="span-3 start-7 footer__col"><h3>Work</h3><ul><li><a href="#life">Life in Japan</a></li><li><a href="#work">Work history</a></li><li><a href="#thesis">Thesis findings</a></li><li><a href="#methods">Methods and data</a></li></ul></div>
+        <div class="span-3 start-7 footer__col"><h3>Work</h3><ul><li><a href="#life">Life in Japan</a></li><li><a href="#work">Work and education</a></li><li><a href="#thesis">Thesis findings</a></li><li><a href="#methods">Methods and data</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Projects</h3><ul><li><a href="#apps">Developed apps</a></li><li><a href="#judo">Judo, sumo and music</a></li><li><a href="https://www.linkedin.com/in/adin-mujkanovic/">LinkedIn</a></li><li><a href="https://github.com/mujkanovicadin">GitHub</a></li></ul></div>
       </div>
       <div class="footer__legal">
