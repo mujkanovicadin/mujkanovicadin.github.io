@@ -252,6 +252,33 @@
         ],
         "createdAt": "2026-12-16T13:00:36.215Z",
         "reason": "A4 print CV set in points: 9.3pt body and 8pt minimum are standard print sizes, not screen text"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "assets/diagrams/*.html"
+        ],
+        "createdAt": "2026-12-16T13:42:44.447Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "assets/diagrams/lab.html"
+        ],
+        "createdAt": "2026-12-16T13:42:44.570Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "assets/components/fx-stat/component.css"
+        ],
+        "createdAt": "2026-12-16T13:42:44.700Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
       }
     ]
   }
