@@ -135,6 +135,123 @@
         ],
         "createdAt": "2026-12-15T14:26:19.802Z",
         "reason": "Claude triage: design-kit moment files under assets/moments, giant-type-pass is not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.161Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.325Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.466Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.602Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.764Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "assets/layout/hero-*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:30.949Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/moments/_demo/*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:31.104Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "assets/moments/_demo/*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:31.257Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "assets/moments/_demo/*.html"
+        ],
+        "createdAt": "2026-12-15T15:30:31.427Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "assets/moments/**/demo.html"
+        ],
+        "createdAt": "2026-12-15T15:30:31.595Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "assets/layout/fonts.html"
+        ],
+        "createdAt": "2026-12-15T16:46:15.359Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          "assets/effects/gallery.html"
+        ],
+        "createdAt": "2026-12-16T05:09:52.193Z",
+        "reason": "design-taste-frontend kit sample file, not loaded by index.html; kit files must not be edited"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "cv/cv.html"
+        ],
+        "createdAt": "2026-12-16T13:00:36.215Z",
+        "reason": "A4 print CV set in points: 9.3pt body and 8pt minimum are standard print sizes, not screen text"
       }
     ]
   }
